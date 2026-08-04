@@ -9,6 +9,12 @@ on:
       - main
 jobs:
   build:
+    name: "Build and Test"
+    permissions:
+      # Required to allow actions/checkout to clone the repository onto the runner
+      contents: read
+      # Required to allow the vitest coverage action to write a comment into the pull request
+      pull-requests: write
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -26,6 +32,10 @@ jobs:
       - run: npm ci
       - run: npm run build --if-present
       - run: npm test
+      - run: npm run test
+      - uses: davelosert/vitest-coverage-report-action@v2
+        with:
+          vite-config-path: vite.config.ts  
   test:
     runs-on: ubuntu-latest
     permissions:
